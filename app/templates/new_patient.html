@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Patient</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: "Segoe UI", Arial, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        background: #f5f7fa;
+        color: #1f1f1f;
+      }
+
+      header {
+        padding: 1.5rem 2rem;
+        background: #264653;
+        color: white;
+      }
+
+      main {
+        padding: 2rem;
+        display: grid;
+        gap: 1.5rem;
+      }
+
+      .card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 15px 30px rgba(15, 23, 42, 0.08);
+        padding: 1.75rem;
+        display: grid;
+        gap: 1.5rem;
+      }
+
+      .card h2 {
+        margin: 0;
+        font-size: 1.25rem;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+
+      .form-label {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        display: block;
+      }
+
+      .form-control,
+      .form-select,
+      textarea {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        border: 1px solid #d0d7de;
+        font-size: 1rem;
+        font-family: inherit;
+      }
+
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      .action-bar {
+        background: white;
+        border-top: 1px solid #e2e8f0;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: flex-end;
+        gap: 1rem;
+        position: sticky;
+        bottom: 0;
+      }
+
+      .btn {
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 999px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .btn-secondary {
+        background: #e0e7ff;
+        color: #312e81;
+      }
+
+      .btn-primary {
+        background: #2a9d8f;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Add a New Patient</h1>
+    </header>
+    <main>
+      <section class="card" aria-labelledby="existing-patients-heading">
+        <div>
+          <h2 id="existing-patients-heading">Existing patients</h2>
+          <p class="text-muted">
+            Search for a patient who has previously visited the clinic.
+          </p>
+        </div>
+        <div class="row">
+          <div>
+            <label class="form-label" for="patient-search">Patient search</label>
+            <input
+              type="search"
+              id="patient-search"
+              class="form-control"
+              placeholder="Search by name or MRN"
+            />
+          </div>
+          <div>
+            <label class="form-label" for="provider-select">Primary provider</label>
+            <select id="provider-select" class="form-select">
+              <option value="">Select a provider</option>
+              <option value="clark">Dr. Clark</option>
+              <option value="zhang">Dr. Zhang</option>
+              <option value="patel">Dr. Patel</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="visit-date">Most recent visit</label>
+            <input type="date" id="visit-date" class="form-control" />
+          </div>
+        </div>
+        <div aria-live="polite">
+          <p class="text-muted">No patient selected.</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="patient-details-heading">
+        <div>
+          <h2 id="patient-details-heading">Patient details</h2>
+          <p class="text-muted">
+            Provide the demographic and contact information for the patient.
+          </p>
+        </div>
+        <div class="row">
+          <div>
+            <label class="form-label" for="first-name">First name</label>
+            <input type="text" id="first-name" class="form-control" />
+          </div>
+          <div>
+            <label class="form-label" for="last-name">Last name</label>
+            <input type="text" id="last-name" class="form-control" />
+          </div>
+          <div>
+            <label class="form-label" for="dob">Date of birth</label>
+            <input type="date" id="dob" class="form-control" />
+          </div>
+          <div>
+            <label class="form-label" for="email">Email</label>
+            <input type="email" id="email" class="form-control" />
+          </div>
+          <div>
+            <label class="form-label" for="phone">Phone number</label>
+            <input type="tel" id="phone" class="form-control" />
+          </div>
+        </div>
+        <div>
+          <label class="form-label" for="notes">Clinical notes</label>
+          <textarea id="notes"></textarea>
+        </div>
+      </section>
+    </main>
+    <div class="action-bar">
+      <button type="button" class="btn btn-secondary">Cancel</button>
+      <button type="submit" class="btn btn-primary">Save patient</button>
+    </div>
+  </body>
+</html>
